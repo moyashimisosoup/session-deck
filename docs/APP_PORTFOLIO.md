@@ -92,6 +92,14 @@
 - [moyashimisosoup/shukudai-kanri](https://github.com/moyashimisosoup/shukudai-kanri)：READMEの内容が「しゅくだいノート」と重なる。APP-010と一体かを確認し、当面別のAPP-IDを発行しない。
 - その他確認できたRepo（`desktop-tutorial`、`power-balance`、`seiseki-shukei-tool`、`TradingSystem` 等）は、今回の「アイデア出しアプリ」台帳へ自動的に組み入れない。ユーザーの運用範囲を確認後、必要なら追加する。特にTradingSystemの既存管理・安全規則を本台帳で置換しない。
 
+## D. 非公開リポジトリ確認済み（公開可能な概要のみ）
+
+この区分は公開Repo自動観測の対象外。非公開の正本URL・詳細・個人情報は掲載しない。
+
+| ID | アプリ・概要 | 段階／作業状態 | 開発正本 | 確認済みの成果・現在の課題 | 次の作業 |
+| --- | --- | --- | --- | --- | --- | --- |
+| APP-036 | **KOMU LOCK**：ローカルファイルの暗号化受け渡し | 調査・設計／M0 | 非公開（URL非掲載） | 2026-12-08 JST：[App Factory Issue #26](https://github.com/moyashimisosoup/app-factory/issues/26)本人承認、[作成Actions](https://github.com/moyashimisosoup/app-factory/actions/runs/47920105846)成功、Private・main実在、初期設計文書のコミットと読戻し確認。暗号実装・通信・CI・実機・配布未実施。 | 技術選定と合成データによる検証設計。 |
+
 ## 更新ルール（最小運用）
 
 1. **登録**：アイデア採用、既存Repoの正本特定、新規Repo作成時に1行追加。IDは `APP-001` 形式で連番、一度発行したIDは再利用しない。
