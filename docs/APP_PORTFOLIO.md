@@ -99,6 +99,7 @@
 | ID | アプリ・概要 | 段階／作業状態 | 開発正本 | 確認済みの成果・現在の課題 | 次の作業 |
 | --- | --- | --- | --- | --- | --- | --- |
 | APP-036 | **KOMU LOCK**：ローカルファイルの暗号化受け渡し | 調査・設計／M0 | 非公開（URL非掲載） | 2026-12-08 JST：[App Factory Issue #26](https://github.com/moyashimisosoup/app-factory/issues/26)本人承認、[作成Actions](https://github.com/moyashimisosoup/app-factory/actions/runs/47920105846)成功、Private・main実在、初期設計文書のコミットと読戻し確認。暗号実装・通信・CI・実機・配布未実施。 | 技術選定と合成データによる検証設計。 |
+| APP-037 | **Sheet Forge**：表構造の解析と架空テストデータ生成 | 調査・設計／M0 | 非公開（URL非掲載） | 2026-12-08 JST：[App Factory Issue #27](https://github.com/moyashimisosoup/app-factory/issues/27)本人承認、[作成Actions](https://github.com/moyashimisosoup/app-factory/actions/runs/47933614303)成功、Private・main実在確認。初期設計・安全要件・ロードマップ等6ファイルのコミット・読戻し確認。実装・CI・配布・実機検証未実施。 | M1：先行技術選定と独立合成データによる安全検証設計。 |
 
 ## 更新ルール（最小運用）
 
