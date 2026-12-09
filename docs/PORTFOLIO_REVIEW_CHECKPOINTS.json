@@ -115,6 +115,20 @@
       "observed_at": "2026-11-28T20:50:59+09:00"
     },
     {
+      "app_id": "APP-027",
+      "repo": "yama-books/book-flea-register",
+      "anchor_sha": "3bee6fe519bf6c0bedd06f08e2e56b3b35c1a514",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-09T22:37:39+09:00"
+    },
+    {
+      "app_id": "APP-028",
+      "repo": "yama-books/heian-court",
+      "anchor_sha": "9bab29b27e7c47e22b14b4ebfa01ee8003d67480",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-09T22:37:39+09:00"
+    },
+    {
       "app_id": "APP-032",
       "repo": "moyashimisosoup/shortcut-cat",
       "anchor_sha": "094626192a721e0c285ddfa3627c0c9de63fdeb4",
