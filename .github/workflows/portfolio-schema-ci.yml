@@ -6,6 +6,7 @@ on:
       - 'docs/PORTFOLIO_REVIEW_CHECKPOINTS.json'
       - 'tests/test_collect_portfolio.py'
       - 'scripts/collect_portfolio.py'
+      - 'scripts/check_consistency.py'
       - '.github/workflows/portfolio-schema-ci.yml'
   workflow_dispatch:
 permissions:
@@ -18,3 +19,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests -p 'test_collect_portfolio.py' -v
+
+- run: python3 scripts/check_consistency.py docs/APP_PORTFOLIO.md docs/PORTFOLIO_REVIEW_CHECKPOINTS.json
