@@ -141,6 +141,13 @@
       "anchor_sha": "6a913b7a9409f93646626931dea60440dc62e5a6",
       "anchor_kind": "bootstrap",
       "observed_at": "2026-12-07T12:34:55+09:00"
+    },
+    {
+      "app_id": "APP-038",
+      "repo": "moyashimisosoup/time-estimate-checker",
+      "anchor_sha": "999980aeb7aab7abcafca446a401da3999c7316b",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-09T20:42:31+09:00"
     }
   ]
 }
