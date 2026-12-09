@@ -65,7 +65,7 @@ GitHub Pagesの公開方式は `Settings → Pages → Build and deployment → 
 
 - [アプリ台帳を開く](portfolio.html) ／ [台帳の正本](docs/APP_PORTFOLIO.md)
 - 実際のアプリ登録内容を、GitHubの公開Markdownから画面表示時に読み込みます。名称・段階・次の作業で検索し、Repo確認済みと会話ベースの構想を絞り込めます。
-- **台帳は手動・節目更新が基本**。公開リポジトリ13件をGitHub REST APIで週次・手動・台帳更新時に収集し、最新コミット・Actions・直近の未完了PR/Issueのメタデータを表示します。変更検出はコミット差分の候補提示のみで、台帳の自動書込みや、チャット本文の自動収集は行いません。
+- **台帳は手動・節目更新が基本**。公開リポジトリ23件をGitHub REST APIで週次・手動・台帳更新時に収集し、最新コミット・Actions・直近の未完了PR/Issueのメタデータを表示します。変更検出はコミット差分の候補提示のみで、台帳の自動書込みや、チャット本文の自動収集は行いません。
 - [初回の吸い上げ・今後の更新ルール](docs/PORTFOLIO_OPERATIONS.md)
 - この画面と、架空セッション情報だけを表示する既存デモ画面は独立しています。公開台帳に非公開セッションURL・個人情報を記録しないでください。
 - **収集・公開確認済み（2026-10-17）**：GitHub Actionsの公開データ収集が13/13件成功し、Pagesの [portfolio.html](https://moyashimisosoup.github.io/session-deck/portfolio.html) と [観測JSON](https://moyashimisosoup.github.io/session-deck/data/portfolio-observations.json) で読戻し確認済み。iPhone実機操作は未確認です。
