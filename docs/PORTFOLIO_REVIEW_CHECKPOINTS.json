@@ -146,8 +146,10 @@
       "app_id": "APP-038",
       "repo": "moyashimisosoup/time-estimate-checker",
       "anchor_sha": "999980aeb7aab7abcafca446a401da3999c7316b",
-      "anchor_kind": "bootstrap",
-      "observed_at": "2026-12-09T20:42:31+09:00"
+      "anchor_kind": "reviewed",
+      "observed_at": "2026-12-09T20:42:31+09:00",
+      "reviewed_at": "2026-12-09T21:42:00+09:00",
+      "evidence_url": "https://github.com/moyashimisosoup/time-estimate-checker/commit/999980aeb7aab7abcafca446a401da3999c7316b"
     }
   ]
 }
