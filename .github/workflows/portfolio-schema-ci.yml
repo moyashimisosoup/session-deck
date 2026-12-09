@@ -19,5 +19,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests -p 'test_collect_portfolio.py' -v
-
-- run: python3 scripts/check_consistency.py docs/APP_PORTFOLIO.md docs/PORTFOLIO_REVIEW_CHECKPOINTS.json
+      - run: python3 scripts/check_consistency.py docs/APP_PORTFOLIO.md docs/PORTFOLIO_REVIEW_CHECKPOINTS.json
+      
