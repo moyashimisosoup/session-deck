@@ -26,6 +26,7 @@
   const details = new Map();
   let consistency = null;
   let notes = null;
+  const appText = item => [item.app_id, item.app_name].filter(v => typeof v === 'string' && v).join(' ');
 
   const validConsistency = x => x && x.schema_version === 1 &&
     x.classification === 'public_ledger_metadata_only' &&
@@ -53,6 +54,8 @@
     if (!d || !dialog) return;
     dlgTitle.textContent = d.title || '';
     dlgBody.replaceChildren();
+    const app = appText(d);
+    if (app) dlgBody.append(make('p', 'dlg-app', app));
     (d.sections || []).forEach(sec => {
       if (sec.heading) {
         const cls = 'dlg-sec' + (sec.tone === 'recommend' ? ' sec-recommend' : sec.tone === 'status' ? ' sec-status' : '');
@@ -78,12 +81,16 @@
       btn.append(make('span', 'ops-badge ' + badges[opts.badge].cls, badges[opts.badge].label));
     }
     if (opts && opts.known) btn.append(make('span', 'mark mark-known', '―'));
-    btn.append(make('span', 'ops-item', labelText));
+    const text = make('span', 'ops-text');
+    const app = appText(item);
+    if (app) text.append(make('span', 'ops-app', app));
+    text.append(make('span', 'ops-item', labelText));
+    btn.append(text);
     if (item.hint) btn.append(make('span', 'ops-note', item.hint));
     if (item.date) btn.append(make('span', 'ops-date', item.date));
     btn.append(make('span', 'ops-chevron', '›'));
     if (item.detail) {
-      details.set(item.id, item.detail);
+      details.set(item.id, Object.assign({}, item.detail, { app_id: item.app_id, app_name: item.app_name }));
       btn.addEventListener('click', () => openDetail(item.id));
     }
     return btn;
@@ -161,7 +168,10 @@
         const li = make('li', 'tl-item' + (ev.future ? ' is-future' : ''));
         li.append(make('span', 'tl-time', ev.time || ''));
         li.append(make('span', 'tl-dot' + (ev.live ? ' is-live' : ev.future ? ' is-future' : '')));
-        const body = make('span', 'tl-body', ev.label || '');
+        const body = make('span', 'tl-body');
+        const app = appText(ev);
+        if (app) body.append(make('span', 'tl-app', app));
+        body.append(make('span', 'tl-label', ev.label || ''));
         if (ev.live && ev.live_badge) body.append(make('span', 'tl-live-badge', ev.live_badge));
         if (ev.sub) body.append(make('span', 'tl-sub', ev.sub));
         (ev.links || []).forEach(l => {
