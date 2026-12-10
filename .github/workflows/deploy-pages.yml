@@ -18,6 +18,9 @@ on:
       - scripts/collect_portfolio.py
       - scripts/scan_repo_hygiene.py
       - scripts/validate_private_event.py
+      - scripts/check_consistency.py
+      - ops-panel.js
+      - ops-notes.json
       - scripts/private_journal.py
       - tests/test_private_journal.py
       - tests/test_validate_private_event.py
@@ -59,7 +62,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp naming.html _site/
-          cp index.html styles.css app.js motion.css motion.js portfolio.html portfolio-ui.css portfolio-ui.js portfolio-polish.css portfolio-shortcuts.js repo-hygiene-ui.js _site/
+          cp index.html styles.css app.js motion.css motion.js portfolio.html portfolio-ui.css portfolio-ui.js portfolio-polish.css portfolio-shortcuts.js repo-hygiene-ui.js ops-panel.js _site/
           mkdir -p _site/docs
           cp docs/APP_PORTFOLIO.md _site/docs/
           test -s _site/index.html
@@ -74,6 +77,7 @@ jobs:
           test -s _site/portfolio-polish.css
           test -s _site/portfolio-shortcuts.js
           test -s _site/repo-hygiene-ui.js
+          test -s _site/ops-panel.js
           test -s _site/docs/APP_PORTFOLIO.md
           touch _site/.nojekyll
 
@@ -88,7 +92,21 @@ jobs:
             --ledger docs/APP_PORTFOLIO.md \
             --output _site/data/portfolio-observations.json
           test -s _site/data/portfolio-observations.json
-
+          
+      - name: Generate public consistency summary and operations notes
+              run: |
+          mkdir -p _site/data
+          cp ops-notes.json _site/data/ops-notes.json
+          test -s _site/data/ops-notes.json
+          # The checker exits 1 when it finds ERRORs, but it still writes the
+          # panel JSON first. Do not fail the deploy: the panel shows the
+          # error count, and only the file generation is asserted here.
+          python3 scripts/check_consistency.py \
+            docs/APP_PORTFOLIO.md \
+            docs/PORTFOLIO_REVIEW_CHECKPOINTS.json \
+            --json-out _site/data/consistency.json || true
+          test -s _site/data/consistency.json
+          
       - name: Validate public hygiene scan offline
         run: python3 -m unittest discover -s tests -p 'test_repo_hygiene.py' -v
 
