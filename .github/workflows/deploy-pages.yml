@@ -94,7 +94,7 @@ jobs:
           test -s _site/data/portfolio-observations.json
           
       - name: Generate public consistency summary and operations notes
-              run: |
+        run: |
           mkdir -p _site/data
           cp ops-notes.json _site/data/ops-notes.json
           test -s _site/data/ops-notes.json
