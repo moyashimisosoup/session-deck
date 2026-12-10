@@ -11,6 +11,7 @@
   <script defer src="./portfolio-ui.js"></script>
   <script defer src="./portfolio-shortcuts.js"></script>
   <script defer src="./repo-hygiene-ui.js"></script>
+  <script defer src="./ops-panel.js"></script>
 </head>
 <body>
   <div class="shell">
@@ -63,6 +64,33 @@
             <span class="metric-bottom"><strong id="ideaCount">—</strong><span>Repo未照合</span></span>
           </button>
         </section>
+        <section id="opsPanel" class="list-panel ops-panel" aria-label="運用状況">
+          <div class="panel-header">
+            <div class="panel-title"><h2>運用状況</h2><span id="opsAsOf">読込中</span></div>
+            <span class="panel-hint">項目をタップすると詳細が開きます</span>
+          </div>
+          <div class="ops-summary" id="opsSummary" aria-label="要約"></div>
+          <div class="ops-group">
+            <h3 class="ops-group-title"><span class="mark mark-todo" aria-hidden="true">●</span>要対応</h3>
+            <div class="ops-rows" id="opsTodoRows"></div>
+          </div>
+          <div class="ops-group">
+            <h3 class="ops-group-title"><span class="mark mark-problem" aria-hidden="true">⚠</span>問題</h3>
+            <div class="ops-rows" id="opsProblemRows"></div>
+          </div>
+          <div class="ops-group">
+            <h3 class="ops-group-title"><span class="mark mark-auto" aria-hidden="true">✓</span>自動処理</h3>
+            <ol class="timeline" id="opsTimeline"></ol>
+          </div>
+        </section>
+        <dialog id="opsDialog" class="ops-dialog" aria-labelledby="opsDlgTitle">
+          <div class="dlg-head">
+            <h3 id="opsDlgTitle"></h3>
+            <button type="button" class="dlg-close" id="opsDlgClose" aria-label="閉じる">✕</button>
+          </div>
+          <div class="dlg-body" id="opsDlgBody"></div>
+          <div class="dlg-foot" id="opsDlgFoot"></div>
+        </dialog>
         <section class="list-panel" aria-label="アプリの一覧">
           <div class="panel-header">
             <div class="panel-title"><h2>すべてのアプリ</h2><span id="resultCount">読込中</span></div>
