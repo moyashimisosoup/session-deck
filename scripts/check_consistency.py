@@ -17,6 +17,12 @@
 
 使い方:
   python3 check_consistency.py <台帳.md> <チェックポイント.json> [--today YYYY-MM-DD] [--json]
+                               [--json-out PATH]
+
+  --json-out PATH: 公開ダッシュボード（portfolio.html の運用状況パネル）向けの
+  集計 JSON を PATH に書き出す。内容は公開台帳・公開 checkpoints から
+  機械的に導ける集計だけに限り、個別の警告文には公開台帳の行への参照のみを
+  含む（非公開情報は一切含まない）。
 
 終了コード:
   0 = ERROR なし（WARNING があっても 0）
@@ -30,7 +36,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
@@ -524,6 +530,78 @@ def run(ledger_path: Path, checkpoints_path: Path, today: date) -> tuple[list[Fi
     return findings, (1 if errors else 0)
 
 
+def build_panel_json(
+    findings: list[Finding], checkpoints: list[dict]
+) -> dict:
+    """公開ダッシュボード向けの集計 JSON を組み立てる.
+
+    collect_portfolio.py の出力（schema_version / classification /
+    generated_at）と同じ流儀。含めるのは公開台帳と公開 checkpoints から
+    導ける集計・警告文・reviewed の根拠 URL だけで、非公開情報は含まない。
+    """
+    errors = sum(1 for f in findings if f.level == "ERROR")
+    warnings = sum(1 for f in findings if f.level == "WARNING")
+    passes = sum(1 for f in findings if f.level == "PASS")
+
+    warnings_by_check: dict[str, int] = {}
+    checks: dict[str, dict[str, int]] = {}
+    for f in findings:
+        bucket = checks.setdefault(
+            f.check, {"errors": 0, "warnings": 0, "passes": 0}
+        )
+        if f.level == "ERROR":
+            bucket["errors"] += 1
+        elif f.level == "WARNING":
+            bucket["warnings"] += 1
+            warnings_by_check[f.check] = warnings_by_check.get(f.check, 0) + 1
+        else:
+            bucket["passes"] += 1
+
+    entries = [c for c in checkpoints if isinstance(c, dict)]
+    reviewed_apps = [
+        {
+            "app_id": c.get("app_id"),
+            "repo": c.get("repo"),
+            "reviewed_at": c.get("reviewed_at"),
+            "evidence_url": c.get("evidence_url"),
+        }
+        for c in entries
+        if c.get("anchor_kind") == "reviewed"
+    ]
+    bootstrap = sum(1 for c in entries if c.get("anchor_kind") == "bootstrap")
+
+    return {
+        "schema_version": 1,
+        "classification": "public_ledger_metadata_only",
+        "generated_at": datetime.now(timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ"
+        ),
+        "summary": {"errors": errors, "warnings": warnings, "passes": passes},
+        "warnings_by_check": [
+            {"check": name, "count": count}
+            for name, count in sorted(
+                warnings_by_check.items(), key=lambda kv: (-kv[1], kv[0])
+            )
+        ],
+        "checks": [
+            {"check": name, **counts}
+            for name, counts in sorted(checks.items())
+        ],
+        "warnings": [
+            {"check": f.check, "message": f.message}
+            for f in findings
+            if f.level == "WARNING"
+        ],
+        "review": {
+            "total": len(entries),
+            "reviewed": len(reviewed_apps),
+            "bootstrap": bootstrap,
+            "reviewed_apps": reviewed_apps,
+        },
+        "known_gaps": [f"APP-{n:03d}" for n in sorted(KNOWN_GAPS)],
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Session Deck 台帳・チェックポイント整合性検査（読み取り専用）"
@@ -539,6 +617,12 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--json", action="store_true", help="結果を JSON でも出力する"
+    )
+    parser.add_argument(
+        "--json-out",
+        type=Path,
+        default=None,
+        help="公開ダッシュボード向け集計 JSON の出力先（例: _site/data/consistency.json）",
     )
     args = parser.parse_args(argv)
 
@@ -565,6 +649,16 @@ def main(argv: list[str] | None = None) -> int:
         print("判定: 確定エラーなし。WARNING は人が確認すること")
     else:
         print("判定: すべて PASS")
+    if args.json_out is not None:
+        data, _ = parse_checkpoints(args.checkpoints)
+        checkpoints = data["checkpoints"] if data else []
+        panel = build_panel_json(findings, checkpoints)
+        args.json_out.parent.mkdir(parents=True, exist_ok=True)
+        args.json_out.write_text(
+            json.dumps(panel, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        print(f"パネル用 JSON を書き出した: {args.json_out}")
     if args.json:
         print(json.dumps(
             {
