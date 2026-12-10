@@ -6,6 +6,8 @@ on:
       - 'naming.html'
       - 'extensions/chatgpt-namer/**'
       - 'tests/naming.test.mjs'
+      - 'scripts/claude_namer.mjs'
+      - 'tests/claude_namer.test.mjs'
       - '.github/workflows/naming-ci.yml'
   workflow_dispatch:
 permissions:
@@ -22,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/naming.test.mjs
+      - run: node --test tests/naming.test.mjs tests/claude_namer.test.mjs
       - run: node scripts/sync_naming_core.mjs --check
       - run: |
           node --check extensions/chatgpt-namer/content.js
