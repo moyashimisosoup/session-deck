@@ -63,6 +63,10 @@
       }
       if (sec.text) dlgBody.append(make('p', '', sec.text));
     });
+    if (typeof d.after === 'string' && d.after) {
+      dlgBody.append(make('span', 'dlg-sec sec-after', '終わったら'));
+      dlgBody.append(make('p', '', d.after));
+    }
     dlgFoot.replaceChildren();
     if (d.link && typeof d.link.href === 'string' && d.link.href.startsWith('https://')) {
       const a = make('a', '', d.link.label || d.link.href);
