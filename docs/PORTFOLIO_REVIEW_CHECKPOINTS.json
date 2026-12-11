@@ -164,6 +164,20 @@
       "observed_at": "2026-12-09T20:42:31+09:00",
       "reviewed_at": "2026-12-09T21:42:00+09:00",
       "evidence_url": "https://github.com/moyashimisosoup/time-estimate-checker/commit/999980aeb7aab7abcafca446a401da3999c7316b"
+    },
+    {
+      "app_id": "APP-039",
+      "repo": "moyashimisosoup/pixel-puppet",
+      "anchor_sha": "0c45a19f5e7079c7af758505236a318f4bf77ff6",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-11T09:59:17+09:00"
+    },
+    {
+      "app_id": "APP-040",
+      "repo": "moyashimisosoup/weather-wellness-checker",
+      "anchor_sha": "d0cd88aafd951aa0422375f79cd463b112174edf",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-11T09:59:17+09:00"
     }
   ]
 }
