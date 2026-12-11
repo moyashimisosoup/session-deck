@@ -193,6 +193,13 @@
       "anchor_sha": "d0cd88aafd951aa0422375f79cd463b112174edf",
       "anchor_kind": "bootstrap",
       "observed_at": "2026-12-11T09:59:17+09:00"
+    },
+    {
+      "app_id": "APP-041",
+      "repo": "moyashimisosoup/something-cat",
+      "anchor_sha": "00f657d2fa1647a97777369bec7e8f184e8501d4",
+      "anchor_kind": "bootstrap",
+      "observed_at": "2026-12-11T15:57:17+09:00"
     }
   ]
 }
