@@ -237,6 +237,16 @@ h1{font-size:clamp(23px,2.8vw,31px);font-weight:750;letter-spacing:-.75px}
 :root[data-theme="dark"] .ops-panel{--red:#e88a80;--red-pale:#382b2e;--amber:#d9a45c;--amber-pale:#33302a;--green:#5cc4a5;--green-pale:#26332e}
 .ops-panel .panel-header{padding:22px 24px 4px}
 .panel-hint{font-size:11px;color:var(--sub)}
+.ops-title-btn{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer}
+.ops-refresh-wrap{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ops-refresh{display:inline-flex;align-items:center;gap:5px;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--blue-pale);color:var(--primary);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ops-refresh:hover{border-color:var(--line-dark)}
+.ops-refresh:disabled{opacity:.6;cursor:default}
+.ops-refresh-icon{display:inline-block;font-size:15px;line-height:1}
+.ops-refresh.is-refreshing .ops-refresh-icon{animation:ops-spin .8s linear infinite}
+@keyframes ops-spin{to{transform:rotate(360deg)}}
+.ops-refresh-status{font-size:11px;color:var(--muted);white-space:nowrap}
+.ops-refresh-status.is-error{color:var(--red)}
 .ops-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px 24px 6px}
 .sum-card{border-radius:16px;padding:14px 16px 12px;background:var(--blue-pale)}
 .sum-card.sum-amber{background:var(--amber-pale)}
