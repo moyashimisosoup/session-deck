@@ -12,6 +12,9 @@
   const dlgTitle = document.getElementById('opsDlgTitle');
   const dlgBody = document.getElementById('opsDlgBody');
   const dlgFoot = document.getElementById('opsDlgFoot');
+  const refreshBtn = document.getElementById('opsRefreshBtn');
+  const titleBtn = document.getElementById('opsTitleBtn');
+  const refreshStatus = document.getElementById('opsRefreshStatus');
   const badges = {
     judge: { cls: 'badge-judge', label: '要判断' },
     work: { cls: 'badge-work', label: '要作業' },
@@ -203,12 +206,53 @@
     });
   }
 
-  const load = (url, valid) => fetch(url, { cache: 'no-store' })
+  /* Cache-busting query + no-store so a home-screen (standalone) launch,
+     which has no browser reload, still picks up freshly deployed data. */
+  const load = (url, valid) => fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('unavailable'); return r.json(); })
     .then(x => { if (!valid(x)) throw new Error('invalid'); return x; })
     .catch(() => null);
-  Promise.all([
-    load('./data/consistency.json', validConsistency).then(x => { consistency = x; }),
-    load('./data/ops-notes.json', validNotes).then(x => { notes = x; })
-  ]).then(render);
+  const jstTime = () => new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false
+  }).format(new Date());
+  let refreshing = false;
+  function refresh(manual) {
+    if (refreshing) return;
+    refreshing = true;
+    if (manual) {
+      if (refreshBtn) { refreshBtn.disabled = true; refreshBtn.classList.add('is-refreshing'); }
+      if (refreshStatus) {
+        refreshStatus.textContent = '更新中…';
+        refreshStatus.classList.remove('is-error');
+      }
+    }
+    Promise.all([
+      load('./data/consistency.json', validConsistency),
+      load('./data/ops-notes.json', validNotes)
+    ]).then(([c, n]) => {
+      /* Keep the previous data on a failed fetch; the status line reports
+         the failure instead of blanking the panel. */
+      if (c) consistency = c;
+      if (n) notes = n;
+      render();
+      if (manual && refreshStatus) {
+        if (c && n) {
+          refreshStatus.textContent = '更新しました ' + jstTime();
+          refreshStatus.classList.remove('is-error');
+        } else if (c || n) {
+          refreshStatus.textContent = '一部更新できませんでした';
+          refreshStatus.classList.add('is-error');
+        } else {
+          refreshStatus.textContent = '更新できませんでした';
+          refreshStatus.classList.add('is-error');
+        }
+      }
+    }).finally(() => {
+      refreshing = false;
+      if (refreshBtn) { refreshBtn.disabled = false; refreshBtn.classList.remove('is-refreshing'); }
+    });
+  }
+  if (refreshBtn) refreshBtn.addEventListener('click', () => refresh(true));
+  if (titleBtn) titleBtn.addEventListener('click', () => refresh(true));
+  refresh(false);
 })();

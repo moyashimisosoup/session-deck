@@ -66,8 +66,12 @@
         </section>
         <section id="opsPanel" class="list-panel ops-panel" aria-label="運用状況">
           <div class="panel-header">
-            <div class="panel-title"><h2>運用状況</h2><span id="opsAsOf">読込中</span></div>
-            <span class="panel-hint">項目をタップすると詳細が開きます</span>
+            <div class="panel-title"><h2><button type="button" class="ops-title-btn" id="opsTitleBtn" title="タップで更新">運用状況</button></h2><span id="opsAsOf">読込中</span></div>
+            <div class="ops-refresh-wrap">
+              <span class="ops-refresh-status" id="opsRefreshStatus" role="status" aria-live="polite"></span>
+              <button type="button" class="ops-refresh" id="opsRefreshBtn" aria-label="運用状況を更新"><span class="ops-refresh-icon" aria-hidden="true">↻</span>更新</button>
+            </div>
+            <span class="panel-hint">項目タップで詳細・タイトルタップで更新</span>
           </div>
           <div class="ops-summary" id="opsSummary" aria-label="要約"></div>
           <div class="ops-group">
