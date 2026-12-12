@@ -7,6 +7,7 @@ on:
       - motion.js
       - motion.css
       - index.html
+      - demo.html
       - styles.css
       - 'tests/ui-*.test.mjs'
       - tests/ui-browser-smoke.mjs
@@ -36,7 +37,7 @@ jobs:
         run: node --test tests/ui-dialog-focus.test.mjs tests/ui-motion.test.mjs tests/github-public-probe.test.mjs
       - name: Verify public/private asset boundary
         run: |
-          ! grep -Eqi '(drive.google.com|docs.google.com|APP-001-W[0-9]{3,5})' app.js motion.js motion.css index.html
+          ! grep -Eqi '(drive.google.com|docs.google.com|APP-001-W[0-9]{3,5})' app.js motion.js motion.css index.html demo.html
 
   viewport-smoke:
     runs-on: ubuntu-latest
