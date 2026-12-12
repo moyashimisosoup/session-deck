@@ -2,7 +2,7 @@
 
 - 文書ID: SD-PLAN-MOTION-001
 - 版: 0.1 / 策定日: 2026-10-17 JST
-- 対象: 現行`index.html` / `styles.css` / `app.js`に対する将来のモーション導入
+- 対象: 現行`demo.html` / `styles.css` / `app.js`に対する将来のモーション導入
 - 状態: **動作仕様案。本文のアニメーション追加は未実装**
 - 関連: [CONCEPT.md](CONCEPT.md) / [REAL_DATA_INGESTION_PLAN.md](REAL_DATA_INGESTION_PLAN.md) / [ROADMAP.md](ROADMAP.md)
 
