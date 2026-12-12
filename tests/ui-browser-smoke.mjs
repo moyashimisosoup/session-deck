@@ -11,12 +11,12 @@ import {fileURLToPath} from 'node:url';
 import {chromium} from 'playwright-core';
 
 const root=path.resolve(fileURLToPath(new URL('../',import.meta.url)));
-const assets=new Set(['index.html','styles.css','motion.js','motion.css','app.js',
+const assets=new Set(['demo.html','styles.css','motion.js','motion.css','app.js',
   'portfolio.html','portfolio-ui.css','portfolio-polish.css','portfolio-ui.js',
   'portfolio-shortcuts.js','repo-hygiene-ui.js']);
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8'};
 const server=http.createServer(async(req,res)=>{
-  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'index.html';
+  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'demo.html';
   if(!assets.has(pathname)){res.writeHead(404);res.end();return;}
   try {
     const body=await fs.readFile(path.join(root,pathname));
@@ -33,7 +33,7 @@ try{
   for(const viewport of [{width:1366,height:768},{width:1280,height:600},{width:390,height:844}]){
     const page=await browser.newPage({viewport,deviceScaleFactor:1,reducedMotion:'reduce'});
     try{
-      await page.goto(base+'/index.html',{waitUntil:'load'});
+      await page.goto(base+'/demo.html',{waitUntil:'load'});
       if(viewport.width<950)await page.locator('#menuToggle').click();
       const avatar=page.locator('.sidebar-bottom .avatar');
       const rect=await avatar.boundingBox();

@@ -22,7 +22,7 @@
 
 | 構成 | 現状（2026-10-17時点で確認した文書・コードの範囲） | 初回作業 |
 |---|---|---|
-| Session Deck | `index.html` / `styles.css` / `app.js` の公開可能な架空デモ。デモの書込み先は`localStorage`。 | 実データ用の読み取り経路を**別**に設ける |
+| Session Deck | `demo.html` / `styles.css` / `app.js` の公開可能な架空デモ。デモの書込み先は`localStorage`。 | 実データ用の読み取り経路を**別**に設ける |
 | GitHub Pages | 静的配信。GitHub ActionsでUI配信ワークフローは存在し、ユーザーから公開確認の報告あり。 | 実データをデプロイ成果物に含めない |
 | TradingSystem | `scripts/session_lifecycle_monitor.py`。Claude CodeのStop hook、引継ぎ・claim・resume-check、Codexの手動`scan --codex`が既存Runbookに記載。 | アダプターから既存出力を読取り。停止・変更しない |
 | ChatGPT | 通常のチャットを公式APIで網羅取得／改名できる前提は置けない。 | 最初はURL＋正式名を手動登録。後に任意拡張を検証 |

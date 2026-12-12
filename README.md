@@ -6,11 +6,11 @@
 
 - [デザインライブラリ](docs/design-library/README.md)：アプリ・資料・画像制作に共通で使う参照台帳。初回登録は [COL-0001「AI配色の名前100選」](docs/design-library/COL-0001_AI_COLOR_NAMES_100.md)（外部画像4枚・出典・用途を保存）。参考資料と本番素材は区別します。
 
-> **2つの表示を分離しています。** `index.html` は架空セッションの操作デモ、`portfolio.html` はGitHubで管理する実アプリ台帳と**公開リポジトリの観測メタデータ**を扱う読取り専用画面です。実際のChatGPT/Claude Code/Codexセッションを自動取得する機能ではありません。
+> **2つの表示を分離しています。** `index.html` は台帳・運用パネルへの入口、`demo.html` は架空セッションの操作デモ、`portfolio.html` はGitHubで管理する実アプリ台帳と**公開リポジトリの観測メタデータ**を扱う読取り専用画面です。実際のChatGPT/Claude Code/Codexセッションを自動取得する機能ではありません。
 
 ## デモを動かす
 
-リポジトリの `index.html` を、`styles.css`・`app.js` と同じフォルダに置いて開きます。ブラウザで動く静的アプリで、パッケージのインストールやサーバー側の処理は不要です。
+リポジトリの `demo.html` を、`styles.css`・`app.js` と同じフォルダに置いて開きます。ブラウザで動く静的アプリで、パッケージのインストールやサーバー側の処理は不要です。
 
 ローカルHTTPサーバーを利用する場合:
 
@@ -18,9 +18,9 @@
 python -m http.server 8000
 ```
 
-ブラウザで `http://localhost:8000/` を開きます。
+ブラウザで `http://localhost:8000/demo.html` を開きます（トップ `http://localhost:8000/` は台帳への入口ページです）。
 
-GitHub Pagesの公開方式は `Settings → Pages → Build and deployment → Source: GitHub Actions`。 [公開・週次収集ワークフロー](.github/workflows/deploy-pages.yml) が `index.html` / `styles.css` / `app.js` / `portfolio.html` / 公開用台帳 / **生成された公開GitHub観測JSON**のみをステージングして配信します。**毎週月曜10:17（JST）頃に再収集**し、対象ファイルへのpushやGitHub Actionsの `Run workflow` でも実行できます（GitHub側で実行遅延の可能性あり）。公開URL: https://moyashimisosoup.github.io/session-deck/ 。配信後は実URLを読み戻して確認してください。
+GitHub Pagesの公開方式は `Settings → Pages → Build and deployment → Source: GitHub Actions`。 [公開・週次収集ワークフロー](.github/workflows/deploy-pages.yml) が `index.html` / `demo.html` / `styles.css` / `app.js` / `portfolio.html` / 公開用台帳 / **生成された公開GitHub観測JSON**のみをステージングして配信します。**毎週月曜10:17（JST）頃に再収集**し、対象ファイルへのpushやGitHub Actionsの `Run workflow` でも実行できます（GitHub側で実行遅延の可能性あり）。公開URL: https://moyashimisosoup.github.io/session-deck/ 。配信後は実URLを読み戻して確認してください。
 
 ## Repo整理・クラウドセッション継続運用（2026-10-17）
 
@@ -117,7 +117,8 @@ GitHub Pagesの公開方式は `Settings → Pages → Build and deployment → 
 
 | ファイル | 役割 |
 |---|---|
-| [index.html](index.html) | 画面のHTML |
+| [index.html](index.html) | 台帳・運用パネルへの入口ページ |
+| [demo.html](demo.html) | セッション管理デモ画面のHTML（架空データ） |
 | [styles.css](styles.css) | レスポンシブな外観 |
 | [app.js](app.js) | 架空データ、画面操作、ローカル保存 |
 | [portfolio.html](portfolio.html) | 実台帳＋公開GitHub観測の閲覧UI |
