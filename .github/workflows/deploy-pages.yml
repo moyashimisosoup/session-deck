@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - demo.html
       - styles.css
       - app.js
       - motion.js
@@ -65,6 +66,7 @@ jobs:
           cp index.html styles.css app.js motion.css motion.js portfolio.html portfolio-ui.css portfolio-ui.js portfolio-polish.css portfolio-shortcuts.js repo-hygiene-ui.js ops-panel.js _site/
           mkdir -p _site/docs
           cp docs/APP_PORTFOLIO.md _site/docs/
+          if [ -f demo.html ]; then cp demo.html _site/; test -s _site/demo.html; fi
           test -s _site/index.html
           test -s _site/styles.css
           test -s _site/app.js
